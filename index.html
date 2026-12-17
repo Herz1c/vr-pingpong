@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VR ping-pong</title>
+  <script src="https://cdn.jsdelivr.net/npm/aframe@1.8.0/dist/aframe-v1.8.0.min.js"></script>
+  <script src="js/interakce.js"></script>
+  <script src="js/spolecne.js"></script>
+  <script src="js/prostredi.js"></script>
+  <script src="js/palka.js"></script>
+  <script src="js/micek.js"></script>
+  <script src="js/souper.js"></script>
+  <script src="js/hra.js"></script>
+</head>
+<body>
+  <a-scene renderer="antialias: true; colorManagement: true" webxr="requiredFeatures: local-floor; optionalFeatures: hand-tracking" pp-hra>
+
+    <!-- Hráč stojí na podlaze v počátku (local-floor), dívá se na stůl ve směru -Z -->
+    <a-entity id="hrac" position="0 0 0">
+      <a-entity id="kamera" camera look-controls wasd-controls kurzor-mysi position="0 1.6 0"></a-entity>
+      <a-entity id="leva-ruka" hand-tracking-grab-controls="hand: left"></a-entity>
+      <a-entity id="prava-ruka" hand-tracking-grab-controls="hand: right"></a-entity>
+      <a-entity id="levy-paprsek" paprsek-ruky="ruka: left"></a-entity>
+      <a-entity id="pravy-paprsek" paprsek-ruky="ruka: right"></a-entity>
+    </a-entity>
+
+    <a-entity pp-prostredi></a-entity>
+    <a-entity pp-palka-hrac="ruka: right"></a-entity>
+    <a-entity pp-souper="obtiznost: 2"></a-entity>
+    <a-sphere id="micek" pp-micek radius="0.02" color="#ff8c1a" position="0 1.1 -0.8"></a-sphere>
+
+  </a-scene>
+</body>
+</html>
