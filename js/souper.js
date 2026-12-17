@@ -179,8 +179,14 @@
       var pas = new THREE.Mesh(new THREE.TorusGeometry(0.165, 0.025, 8, 24), mat('#f2f2f2'));
       pas.rotation.x = Math.PI / 2; pas.position.y = 1.05;
       telo.add(pas);
-      var stin = new THREE.Mesh(new THREE.CircleGeometry(0.22, 24), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.25, depthWrite: false }));
-      stin.rotation.x = -Math.PI / 2; stin.position.y = 0.005;
+      // Měkký kontaktní stín (radiální gradient v canvasu)
+      var cs = document.createElement('canvas'); cs.width = cs.height = 128;
+      var gs = cs.getContext('2d'), grs = gs.createRadialGradient(64, 64, 0, 64, 64, 64);
+      grs.addColorStop(0, 'rgba(0,0,0,0.5)'); grs.addColorStop(0.5, 'rgba(0,0,0,0.25)'); grs.addColorStop(1, 'rgba(0,0,0,0)');
+      gs.fillStyle = grs; gs.fillRect(0, 0, 128, 128);
+      var stin = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.75), new THREE.MeshBasicMaterial({
+        map: new THREE.CanvasTexture(cs), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+      stin.rotation.x = -Math.PI / 2; stin.position.y = 0.006; stin.renderOrder = 1;
       this.stin = stin;
 
       var hlava = new THREE.Group();

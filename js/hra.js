@@ -161,7 +161,13 @@
       this.el.addEventListener('pp-sit', function () { self.naSit(); });
       this.el.addEventListener('pp-podlaha', function () { self.naPodlahu(); });
 
-      var start = function () { setTimeout(function () { self.novaHra(); }, 800); };
+      var start = function () {
+        // Na PC skloň výchozí pohled trochu dolů, ať je vidět i míček při podání (v brýlích se neuplatní)
+        var kam = document.querySelector('[look-controls]');
+        var lc = kam && kam.components['look-controls'];
+        if (lc && lc.pitchObject && !self.el.is('vr-mode')) { lc.pitchObject.rotation.x = -0.22; }
+        setTimeout(function () { self.novaHra(); }, 800);
+      };
       if (this.el.hasLoaded) { start(); } else { this.el.addEventListener('loaded', start); }
     },
 
@@ -359,10 +365,12 @@
     // ---------- tabule skóre ----------
     postavTabuli: function () {
       var S = PP.STUL;
-      var x = S.stred.x + S.sirka / 2 + 1.1, z = S.stred.z - 0.3;
+      // Vpravo za sítí, mimo dráhu míčku a mimo pohled na soupeře
+      var x = S.stred.x + S.sirka / 2 + 1.45, z = S.stred.z - 1.6;
       var stojan = document.createElement('a-entity');
       stojan.setAttribute('position', x + ' 0 ' + z);
       stojan.setAttribute('rotation', '0 ' + deg(Math.atan2(-x, -z)).toFixed(1) + ' 0');
+      stojan.setAttribute('scale', '1.2 1.2 1.2');
       // Noha a podstavec
       var noha = document.createElement('a-cylinder');
       noha.setAttribute('radius', 0.035); noha.setAttribute('height', 1.1);

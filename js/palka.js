@@ -86,7 +86,8 @@
       };
 
       // Myš (PC záloha)
-      this.mys = { x: 0, y: -0.3, ma: false };
+      // Výchozí poloha vpravo dole, ať pálka nezakrývá soupeře, dokud se myš nepohne
+      this.mys = { x: 0.6, y: -0.95, ma: false };
       this.svih = 0; // čas začátku švihu (ms), 0 = žádný
       this.onMove = function (e) {
         var c = self.el.sceneEl.canvas;
