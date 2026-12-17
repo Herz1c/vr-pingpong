@@ -5,7 +5,7 @@
  */
 var PP = window.PP = {
   STUL: {
-    stred: { x: 0, y: 0.76, z: -1.87 }, // střed horní plochy desky
+    stred: { x: 0, y: 0.92, z: -1.87 }, // střed horní plochy desky (výš než reálných 0,76 m – hraje se ve stoje rukama)
     delka: 2.74,   // osa Z
     sirka: 1.525,  // osa X
     tloustka: 0.03,
