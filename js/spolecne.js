@@ -14,6 +14,7 @@ var PP = window.PP = {
   MICEK: { polomer: 0.02, hmotnost: 0.0027 },
   PALKA: { polomer: 0.075, tloustka: 0.012 }, // kruhová plocha pálky (bez rukojeti)
   GRAVITACE: -9.81,
+  TEMPO: 0.8, // zpomalení hry (1 = reálná rychlost); používá míček i soupeř
 
   // Pálky se registrují sem: { el, kdo: 'hrac'|'souper', poza: function () -> {pos:Vector3, normala:Vector3, rychlost:Vector3} | null,
   //   odpal: (volitelně) function (micek) -> Vector3 nová rychlost míčku (pro AI soupeře) }

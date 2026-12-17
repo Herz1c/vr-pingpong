@@ -16,8 +16,8 @@
 
   // Parametry podle obtížnosti (index 1..3)
   var OBT = {
-    1: { maxV: 2.2, maxA: 9, reakce: 0.28, chyba: 0.18, sum: 0.03, okraj: 0.3, cist: [0.14, 0.25], hloubka: [0.45, 0.35] },
-    2: { maxV: 3.2, maxA: 16, reakce: 0.16, chyba: 0.09, sum: 0.015, okraj: 0.17, cist: [0.08, 0.2], hloubka: [0.3, 0.2] },
+    1: { maxV: 2.2, maxA: 9, reakce: 0.28, chyba: 0.12, sum: 0.02, okraj: 0.45, cist: [0.25, 0.4], hloubka: [0.55, 0.45], posun: 0.15 },
+    2: { maxV: 3.2, maxA: 16, reakce: 0.16, chyba: 0.09, sum: 0.015, okraj: 0.3, cist: [0.15, 0.28], hloubka: [0.4, 0.3], posun: 0.08 },
     3: { maxV: 4.8, maxA: 30, reakce: 0.07, chyba: 0.04, sum: 0.006, okraj: 0.07, cist: [0.05, 0.12], hloubka: [0.22, 0.07] }
   };
 
@@ -303,7 +303,7 @@
       // Cíl na straně hráče; těžší = do rohů a hlouběji
       var x = nahoda(-1, 1);
       if (this.data.obtiznost >= 3) x = (Math.random() < 0.5 ? -1 : 1) * nahoda(0.5, 1);
-      x = PP.STUL.stred.x + x * (sirka / 2 - okraj);
+      x = PP.STUL.stred.x + x * (sirka / 2 - okraj) + (par.posun || 0); // posun k ruce s pálkou
       var z = nahoda(zs + par.hloubka[0] + 0.1, zk - par.hloubka[1]);
       var rezerva = nahoda(par.cist[0], par.cist[1]);
 
@@ -387,7 +387,7 @@
 
     // ---------- Pohyb ----------
     tick: function (t, dtMs) {
-      var dt = Math.min((dtMs || 16) / 1000, 0.05);
+      var dt = Math.min((dtMs || 16) / 1000, 0.05) * (PP.TEMPO || 1); // stejné zpomalení jako míček
       if (dt <= 0) return;
       this.cas += dt;
       var par = this.par();

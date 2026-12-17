@@ -505,7 +505,7 @@
       this.tlObt = [];
       var aktualni = 2;
       var s = document.querySelector('[pp-souper]');
-      if (s) { aktualni = parseInt((s.getAttribute('pp-souper') || {}).obtiznost, 10) || 2; }
+      if (s) { aktualni = parseInt((s.getAttribute('pp-souper') || {}).obtiznost, 10) || 1; }
       [1, 2, 3].forEach(function (n, i) {
         var b = tlacitko(String(n), 0.025 + i * 0.06, 0.05, 0.05, n === aktualni ? '#3d8bff' : '#4a5363', function () {
           var sEl = document.querySelector('[pp-souper]');

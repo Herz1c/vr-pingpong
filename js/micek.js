@@ -18,8 +18,10 @@
   var TECNA_PALKA = 0.7;       // zachování tečné relativní rychlosti
   var SPIN_UTLUM = 0.4;        // útlum spinu za sekundu (exp)
   var SPIN_MAX = 150;          // rad/s
-  var ASISTENCE = 0.5;         // síla pomocného míření hráčových úderů
-  var COOLDOWN = 0.15;         // s mezi údery jedné pálky
+  var ASISTENCE = 0.85;        // síla pomocného míření hráčových úderů (silná – hraje se rukama bez ovladače)
+  var ZASAH_R = 1.9;           // zásahová plocha pálky je větší než viditelná (násobek poloměru)
+  var ZASAH_HLOUBKA = 0.035;   // přidaná tloušťka zásahové zóny (m) – míček se lépe trefí
+  var COOLDOWN = 0.4;          // s mezi údery jedné pálky (větší zásahová zóna → delší pauza proti dvojitému zásahu)
 
   // --- vektorové pomůcky nad {x,y,z} ---
   function v3(x, y, z) { return { x: x, y: y, z: z }; }
@@ -126,8 +128,8 @@
     var dB = dot(minus(p.ted, b.pos), b.normala);   // po substepu
     var rel = minus(p.ted, b.pos);
     var radial = delka(minus(rel, krat(b.normala, dB)));
-    if (radial > R + r) return 0;
-    var dosah = r + pulT;
+    if (radial > R * ZASAH_R + r) return 0;
+    var dosah = r + pulT + ZASAH_HLOUBKA;
     if (Math.abs(dB) < dosah) return dA >= 0 ? 1 : -1;
     if (dA * dB < 0) return dA >= 0 ? 1 : -1;       // přeskočil plochu během substepu
     return 0;
@@ -194,7 +196,7 @@
       if (yn < min) cil.y += (min - yn) / tn;
     }
     cil = krat(cil, 1.04); // drobná kompenzace odporu vzduchu
-    var s = v.z > 0 ? ASISTENCE * 1.4 : ASISTENCE;
+    var s = Math.min(1, v.z > 0 ? ASISTENCE * 1.15 : ASISTENCE);
     // výšku (přelet sítě) dorovnáme silněji než směr – úder pořád působí fyzikálně
     var vys = lerp(v, cil, s);
     vys.y = v.y + (cil.y - v.y) * Math.min(1, s * 2);
@@ -299,7 +301,7 @@
 
     tick: function (t, dtMs) {
       var PP = window.PP;
-      var dt = Math.min((dtMs || 0) / 1000, MAX_DT);
+      var dt = Math.min((dtMs || 0) / 1000, MAX_DT) * (window.PP.TEMPO || 1);
       this.cas = t / 1000;
 
       // pozy pálek: jednou za snímek, interpolace mezi minulým a tímto snímkem
